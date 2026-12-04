@@ -31,6 +31,9 @@ It:
 
 **Skills (in this repo)**
 - `commit-helper`: Conventional Commits message from the staged diff.
+- `unslop`: my checklist for stripping AI tells from prose, copy and UI
+  type (empty one-liners, fragment runs, slogans, eyebrows, decorative
+  italics, mixed serif/sans).
 - `copywriting`, `copy-editing`: from Corey Haines's
   [marketingskills](https://github.com/coreyhaines31/marketingskills)
   (MIT, licence in each folder), copied at commit `68882ca`. Only these two of

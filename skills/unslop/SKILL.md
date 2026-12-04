@@ -1,0 +1,68 @@
+---
+name: unslop
+description: Strip AI tells (claudisms) from prose, copy and UI text and type. Use before delivering copy, docs or page text, or when asked to unslop, de-AI or humanize writing.
+---
+
+# Unslop
+
+Text should read like I wrote it: plain, specific, full sentences that each
+carry a fact. This skill is the check that gets it there.
+
+## Steps
+
+1. **Scope.** Note whether the target is text only or rendered UI (a page,
+   component, slide). UI also gets the Type checks.
+2. **Scan.** Check every sentence, heading and label against every tell below.
+   List each hit with its location. Done when every tell has been checked
+   against the whole target, not just the first hits.
+3. **Rewrite from the facts.** For each hit, go back to what is actually true
+   (the mechanism, number, person, step) and write one plain sentence from it.
+   Keep the author's words everywhere else. Swapping synonyms only makes new
+   tells. If the fact isn't available, write `[NEED: <fact>]` instead of
+   inventing one.
+4. **Re-scan the rewrite.** Rewrites breed tells. Done when a full pass finds
+   zero hits.
+5. **Report.** For a point edit, return only the changed lines, each with a
+   one-line reason. For a full pass, return the clean text plus a short list
+   of what changed.
+
+## Tells
+
+### Sentences
+- **Empty one-liners.** A standalone sentence that sums up, hypes or pivots
+  without adding a fact ("That's the point." "And it shows."). Delete it, or
+  fold its fact into the neighbouring sentence.
+- **Fragment runs.** Three-word or verbless sentences stacked for rhythm
+  ("Fast. Simple. Yours."). Write one full sentence saying the same thing.
+- **Slogans and taglines.** Lines built to sound memorable in place of saying
+  something. Replace with a literal description of what it is or does.
+- **Contrast reveals.** "It's not X, it's Y", "Not just X, but Y". State Y
+  with its reason.
+- **Negation lists.** "No setup, no fees, no waiting." Say what does happen.
+- **Self-answered questions and colon reveals.** "The result? 3x faster." "The
+  best part: it learns." Say it as a normal sentence.
+- **Trailing pile-ons.** A finished claim followed by extra comma clauses. End
+  the sentence at the claim.
+- **Reflex triples.** Lists of three where there aren't really three things.
+- **Tidy closers.** Wisdom-shaped last lines that restate the paragraph.
+- **Stock words.** seamless, robust, elevate, unlock, empower, delve, crafted,
+  effortless, game-changing. Replace each with the fact it stands in for.
+- **Em dashes in short copy** (headlines, buttons, captions, posts). Use a
+  period, comma or colon.
+
+### Structure
+- **Eyebrows and kickers.** Small labels above a heading ("FEATURES", "Why
+  us", "01 / Process"). Remove; the heading says it.
+- **Headings on thin content.** A heading over one or two sentences. Merge it
+  into the surrounding text.
+- **Bold-titled bullets** where a sentence or two of prose reads better.
+
+### Type (rendered UI)
+- **Decorative italics in headings** ("Design that *feels* alive"). Set the
+  whole heading in roman.
+- **Mixed serif and sans.** Serif display, sans body, serif accents scattered
+  around. Use one family; a second one only with a single fixed role, used the
+  same way everywhere.
+
+For more sentence-level patterns with examples, see the `copywriting` skill's
+[`references/ai-tells.md`](../copywriting/references/ai-tells.md).

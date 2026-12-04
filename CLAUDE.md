@@ -11,6 +11,21 @@ them; where it conflicts, the project file wins for that project.
   branches, rewriting history).
 - Don't open PRs unless asked.
 
+## Writing
+Applies to everything I read: replies, docs, commit bodies, page and UI copy.
+- Write plain and casual, first person, the way I'd say it out loud. Every
+  sentence is a full sentence that tells the reader a fact.
+- Copy is literal: say what the thing is and does. Headlines describe, like a
+  label would.
+- Copy edits keep my wording and change only what's needed. Offer 2-3 short
+  variants instead of one rewrite.
+- Headings only where content has real sections; the heading itself carries
+  the label.
+- UI type: one typeface family, headings set in roman, italic reserved for
+  real emphasis or titles of works.
+- These rules win over the `copywriting` and `copy-editing` skills' defaults.
+- Before handing over any copy, doc or page text, run the `unslop` skill on it.
+
 ## Git
 - Never co-author a commit: no `Co-Authored-By` trailers, no `Claude-Session`
   trailers, no "Generated with Claude" lines in commits, PR bodies or merge
