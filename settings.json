@@ -19,14 +19,27 @@
   "enabledPlugins": {
     "mattpocock-skills@mattpocock": true,
     "caveman@anthropic-plugin-directory": true,
-    "modern-web-guidance@googlechrome": true
+    "modern-web-guidance@googlechrome": true,
+    "emil@emilkowalski": true
   },
   "extraKnownMarketplaces": {
     "mattpocock": {
-      "source": { "source": "github", "repo": "mattpocock/skills" }
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills"
+      }
     },
     "googlechrome": {
-      "source": { "source": "github", "repo": "GoogleChrome/modern-web-guidance" }
+      "source": {
+        "source": "github",
+        "repo": "GoogleChrome/modern-web-guidance"
+      }
+    },
+    "emilkowalski": {
+      "source": {
+        "source": "github",
+        "repo": "emilkowalski/skills"
+      }
     }
   }
 }
