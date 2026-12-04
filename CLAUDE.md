@@ -20,6 +20,8 @@ them; where it conflicts, the project file wins for that project.
   Claude or Anthropic.
 - Commit messages follow Conventional Commits 1.0.0 — see the `commit-helper`
   skill for the format and procedure.
+- A global `commit-msg` git hook enforces the two rules above. If it rejects a
+  commit, fix the message; never bypass it with `--no-verify` unless I ask.
 
 ## Skills
 Personal skills live in `~/.claude/skills/<name>/SKILL.md` (installed from

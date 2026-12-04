@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Global commit-msg hook (installed via core.hooksPath by install.sh).
+# Enforces the commit rules in CLAUDE.md for every commit, whoever writes it:
+#   - Conventional Commits 1.0.0 header, lowercase description, no trailing
+#     period, header <= 72 chars
+#   - no attribution lines (Co-Authored-By, Claude-Session, "Generated with")
+# Then chains to the repository's own commit-msg hook, if it has one.
+# Bypass for a one-off with `git commit --no-verify`.
+set -euo pipefail
+
+msg_file="$1"
+comment_char="$(git config --get core.commentChar || echo '#')"
+[ "$comment_char" = "auto" ] && comment_char='#'
+
+# Message as git will store it: drop comment lines and the scissors section.
+msg="$(sed -e '/^# -\{8,\} >8 -\{8,\}$/,$d' "$msg_file" | grep -v "^${comment_char}" || true)"
+header="$(printf '%s\n' "$msg" | sed -e '/^[[:space:]]*$/d' | head -n1)"
+
+fail() {
+  {
+    echo "commit-msg: $1"
+    [ -n "${2:-}" ] && echo "  $2"
+    echo "  header: ${header:-<empty>}"
+    echo "  (bypass once with: git commit --no-verify)"
+  } >&2
+  exit 1
+}
+
+# Messages git generates itself, and autosquash prefixes, are left alone.
+case "$header" in
+  "Merge "* | "Revert \""* | "fixup! "* | "squash! "* | "amend! "* | "Initial commit") ;;
+  *)
+    types='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'
+    if ! printf '%s' "$header" | grep -Eq "^(${types})(\([a-z0-9._/-]+\))?!?: [^[:space:]]"; then
+      fail "header is not Conventional Commits" \
+        "expected: <type>[(scope)][!]: <description>  types: ${types//|/, }"
+    fi
+    desc="${header#*: }"
+    if printf '%s' "$desc" | grep -Eq '^[A-Z][a-z]'; then
+      fail "description must start lowercase" "e.g. 'fix: handle empty input'"
+    fi
+    case "$desc" in *.) fail "description must not end with a period" ;; esac
+    [ "${#header}" -le 72 ] || fail "header is ${#header} chars; keep it <= 72"
+    ;;
+esac
+
+# Attribution lines are never allowed, merges and reverts included.
+if bad="$(printf '%s\n' "$msg" | grep -inE '^(co-authored-by|claude-session):|generated (with|by) (\[)?claude' )"; then
+  fail "attribution lines are not allowed" "found: ${bad}"
+fi
+
+# Chain to the repo's own hook (core.hooksPath bypasses .git/hooks).
+local_hook="$(git rev-parse --git-common-dir)/hooks/commit-msg"
+if [ -x "$local_hook" ]; then
+  exec "$local_hook" "$@"
+fi
+exit 0

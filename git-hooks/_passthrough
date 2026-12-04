@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# A global core.hooksPath makes git ignore each repo's .git/hooks. install.sh copies
+# this file to every other hook name; it runs the repo's
+# own hook of the same name so per-repo hooks keep working.
+local_hook="$(git rev-parse --git-common-dir 2>/dev/null)/hooks/$(basename "$0")"
+if [ -x "$local_hook" ]; then
+  exec "$local_hook" "$@"
+fi
+exit 0

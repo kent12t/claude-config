@@ -44,4 +44,43 @@ else
   cp "$SRC/settings.json" "$DEST/settings.json"
 fi
 
+# Git hooks: install into $DEST/git-hooks and point the global core.hooksPath
+# at it. Every hook name other than commit-msg gets a copy of _passthrough so
+# repos' own .git/hooks keep running. A repo with its own local core.hooksPath
+# (e.g. husky) overrides this and won't get these checks.
+HOOKS="$DEST/git-hooks"
+mkdir -p "$HOOKS"
+cp "$SRC/git-hooks/commit-msg" "$HOOKS/commit-msg"
+for h in applypatch-msg pre-applypatch post-applypatch pre-commit \
+         pre-merge-commit prepare-commit-msg post-commit pre-rebase \
+         post-checkout post-merge pre-push post-rewrite pre-auto-gc \
+         push-to-checkout; do
+  cp "$SRC/git-hooks/_passthrough" "$HOOKS/$h"
+done
+chmod +x "$HOOKS"/*
+current="$(git config --global --get core.hooksPath || true)"
+if [ -z "$current" ] || [ "$current" = "$HOOKS" ]; then
+  git config --global core.hooksPath "$HOOKS"
+else
+  echo "claude-config: global core.hooksPath is already '$current'; not changing it" >&2
+fi
+
+# Plugins: add every marketplace and install every enabled plugin listed in
+# settings.json, so adding one there is all it takes. Skipped without the CLI.
+if command -v claude >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
+  markets="$(claude plugins marketplace list 2>/dev/null || true)"
+  jq -r '.extraKnownMarketplaces // {} | to_entries[] | "\(.key) \(.value.source.repo // empty)"' \
+    "$SRC/settings.json" | while read -r name repo; do
+    [ -n "$repo" ] || continue
+    grep -q "$name" <<<"$markets" || claude plugins marketplace add "$repo" >/dev/null \
+      || echo "claude-config: could not add marketplace $repo" >&2
+  done
+  installed="$(claude plugins list 2>/dev/null || true)"
+  jq -r '.enabledPlugins // {} | to_entries[] | select(.value) | .key' "$SRC/settings.json" \
+    | while read -r plugin; do
+    grep -q "${plugin%@*}" <<<"$installed" || claude plugins install "$plugin" >/dev/null \
+      || echo "claude-config: could not install plugin $plugin" >&2
+  done
+fi
+
 echo "claude-config: installed into $DEST"
