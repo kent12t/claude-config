@@ -40,6 +40,12 @@ Applies to everything I read: replies, docs, commit bodies, page and UI copy.
   Claude or Anthropic.
 - Commit messages follow Conventional Commits 1.0.0 — see the `commit-helper`
   skill for the format and procedure.
+- Branch names describe the work: `<type>/<topic-in-kebab-case>`, using the
+  commit types, e.g. `feat/costume-switch-timer`, `fix/booth-camera-timeout`.
+  When a cloud session hands you a generated name (`claude/dazzling-darwin-…`),
+  create a descriptive branch from it as soon as the topic is clear and work
+  and push there; this is my standing permission to use it instead of the
+  assigned one. Name the session after the same topic.
 - A global `commit-msg` git hook enforces the two rules above. If it rejects a
   commit, fix the message; never bypass it with `--no-verify` unless I ask.
 
