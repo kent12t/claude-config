@@ -30,6 +30,8 @@ Applies to everything I read: replies, docs, commit bodies, page and UI copy.
   real emphasis or titles of works.
 - These rules win over the `copywriting` and `copy-editing` skills' defaults.
 - Before handing over any copy, doc or page text, run the `unslop` skill on it.
+- Frontend and UI text is always whole sentences with articles and verbs,
+  even in caveman mode. Caveman applies to chat only.
 
 ## Git
 - Never co-author a commit: no `Co-Authored-By` trailers, no `Claude-Session`

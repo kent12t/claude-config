@@ -31,9 +31,11 @@ It:
 
 **Skills (in this repo)**
 - `commit-helper`: Conventional Commits message from the staged diff.
-- `unslop`: my checklist for stripping AI tells from prose, copy and UI
-  type (empty one-liners, fragment runs, slogans, eyebrows, decorative
-  italics, mixed serif/sans).
+- `unslop`: strips AI tells from writing and UI. My own tells (empty
+  one-liners, fragment runs, slogans, eyebrows, request leakage, negative
+  copy, decorative italics, mixed serif/sans) plus language rules 3-33
+  adapted from poteto's [pstack unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md)
+  in `references/language.md`.
 - `copywriting`, `copy-editing`: from Corey Haines's
   [marketingskills](https://github.com/coreyhaines31/marketingskills)
   (MIT, licence in each folder), copied at commit `68882ca`. Only these two of
