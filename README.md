@@ -61,15 +61,21 @@ It:
 
 ## Load in every cloud session
 
-A cloud setup script can't fetch a private repo with a token, so select
-`kent12t/claude-config` as an extra repository when starting a session. The
-environment's setup script then runs:
+The repo is public, so the cloud environment's setup script downloads it and
+runs `install.sh` at the start of every session, whether or not the repo is
+attached:
 
 ```bash
-if [ -f claude-config/install.sh ]; then bash claude-config/install.sh; fi
+CFG=claude-config            # an attached checkout wins
+[ -f "$CFG/install.sh" ] || {
+  CFG="$HOME/.claude-config"
+  git clone -q --depth 1 https://github.com/kent12t/claude-config "$CFG"
+}
+bash "$CFG/install.sh"
 ```
 
-Without the repo it falls back to a minimal built-in CLAUDE.md.
+If the download fails, the script writes a minimal fallback CLAUDE.md.
+Anything pushed here is public, so keep secrets and personal details out.
 
 ## Adding things
 
