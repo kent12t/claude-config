@@ -57,8 +57,14 @@ carry a fact. This skill is the check that gets it there.
   the reason for the change belongs in chat or the commit message. Code
   comments follow the same rule.
 - **Verbose subtext.** Subtitles, helper text and captions that repeat the
-  heading or explain the obvious. Cut them, or keep one short line that tells
-  the user something the heading doesn't.
+  heading or explain the obvious. A self-explanatory action ("Take photo",
+  "Switch costume", "Download") gets no subhead at all. Otherwise keep one
+  short line that tells the user something the heading doesn't.
+- **Saying what it doesn't do.** Reassurance about absent things: "No
+  sign-up needed", "Nothing is uploaded", "No watermark", "We never store
+  your photos", "Doesn't require an app". Say what it does. A real limit the
+  user must know to act ("Works offline only") is a fact; state it plainly
+  and positively. This overrides the copy skills' "No card required" allowance.
 
 ### Structure
 - **Eyebrows and kickers.** Small labels above a heading ("FEATURES", "Why
