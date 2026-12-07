@@ -43,9 +43,13 @@ Applies to everything I read: replies, docs, commit bodies, page and UI copy.
 - Branch names describe the work: `<type>/<topic-in-kebab-case>`, using the
   commit types, e.g. `feat/costume-switch-timer`, `fix/booth-camera-timeout`.
   When a cloud session hands you a generated name (`claude/dazzling-darwin-…`),
-  create a descriptive branch from it as soon as the topic is clear and work
-  and push there; this is my standing permission to use it instead of the
-  assigned one. Name the session after the same topic.
+  rename it as soon as the topic is clear, before the first push:
+  `git branch -m <old> <new>`. If the old name is already on GitHub, rename
+  it there (`gh api -X POST repos/{owner}/{repo}/branches/{old}/rename -f
+  new_name=<new>`) so PRs follow. This is my standing permission to use the
+  new name instead of the assigned one. Name the session after the same topic.
+- Keep the remote clean: push a branch only once it has commits, and never
+  leave an empty or abandoned generated branch behind on GitHub.
 - A global `commit-msg` git hook enforces the two rules above. If it rejects a
   commit, fix the message; never bypass it with `--no-verify` unless I ask.
 
