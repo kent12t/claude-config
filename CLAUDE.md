@@ -19,6 +19,10 @@ Applies to everything I read: replies, docs, commit bodies, page and UI copy.
   label would.
 - Copy edits keep my wording and change only what's needed. Offer 2-3 short
   variants instead of one rewrite.
+- UI copy is written for the end user, who never saw my request. When I ask
+  for a change, the copy says only what the user needs; why it changed goes
+  in chat or the commit message. Subtext and helper text stay to one short
+  line, and only where the user would otherwise be stuck.
 - Headings only where content has real sections; the heading itself carries
   the label.
 - UI type: one typeface family, headings set in roman, italic reserved for

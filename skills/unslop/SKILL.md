@@ -50,6 +50,16 @@ carry a fact. This skill is the check that gets it there.
 - **Em dashes in short copy** (headlines, buttons, captions, posts). Use a
   period, comma or colon.
 
+- **Request leakage.** Copy that echoes the instruction behind it instead of
+  speaking to the end user: "Now with dark mode", "Simplified layout",
+  "(updated)", helper text explaining a design decision, a subtitle restating
+  what was just changed. Write what the end user needs to know on this screen;
+  the reason for the change belongs in chat or the commit message. Code
+  comments follow the same rule.
+- **Verbose subtext.** Subtitles, helper text and captions that repeat the
+  heading or explain the obvious. Cut them, or keep one short line that tells
+  the user something the heading doesn't.
+
 ### Structure
 - **Eyebrows and kickers.** Small labels above a heading ("FEATURES", "Why
   us", "01 / Process"). Remove; the heading says it.
