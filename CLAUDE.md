@@ -26,9 +26,11 @@ Applies to everything I read: replies, docs, commit bodies, page and UI copy.
   action gets none. Copy says what the thing does, never what it doesn't.
 - Headings only where content has real sections; the heading itself carries
   the label.
-- UI type: one typeface family, headings set in roman, italic reserved for
-  real emphasis or titles of works.
-- These rules win over the `copywriting` and `copy-editing` skills' defaults.
+- UI type: one typeface family, plus a second only when it has a single fixed
+  role used the same way everywhere. Headings are set in roman, and italic is
+  reserved for real emphasis or titles of works.
+- These rules win over the `copywriting`, `copy-editing` and `impeccable`
+  skills' defaults.
 - Before handing over any copy, doc or page text, run the `unslop` skill on it.
 - Frontend and UI text is always whole sentences with articles and verbs,
   even in caveman mode. Caveman applies to chat only.

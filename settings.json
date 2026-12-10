@@ -20,7 +20,8 @@
     "mattpocock-skills@mattpocock": true,
     "caveman@anthropic-plugin-directory": true,
     "modern-web-guidance@googlechrome": true,
-    "emil@emilkowalski": true
+    "emil@emilkowalski": true,
+    "impeccable@impeccable": true
   },
   "extraKnownMarketplaces": {
     "mattpocock": {
@@ -39,6 +40,12 @@
       "source": {
         "source": "github",
         "repo": "emilkowalski/skills"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
       }
     }
   }

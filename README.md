@@ -33,7 +33,7 @@ It:
 - `commit-helper`: Conventional Commits message from the staged diff.
 - `unslop`: strips AI tells from writing and UI. My own tells (empty
   one-liners, fragment runs, slogans, eyebrows, request leakage, negative
-  copy, decorative italics, mixed serif/sans) plus language rules 3-33
+  copy) plus language rules 3-33
   adapted from poteto's [pstack unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md)
   in `references/language.md`.
 - `copywriting`, `copy-editing`: from Corey Haines's
@@ -47,6 +47,10 @@ It:
 - `modern-web-guidance@googlechrome`
 - `emil@emilkowalski`: Emil Kowalski's UI, animation and design-engineering
   skills ([emilkowalski/skills](https://github.com/emilkowalski/skills)).
+- `impeccable@impeccable`: Paul Bakaus's design commands (`/impeccable
+  polish`, `critique`, `audit` and more) and a slop detector that runs on UI
+  file edits ([pbakaus/impeccable](https://github.com/pbakaus/impeccable)).
+  It owns visual tells in rendered UI; `unslop` owns the words.
 
 **Git hooks**
 - `commit-msg` rejects commits that break the CLAUDE.md commit rules:

@@ -17,7 +17,9 @@ sets, and every pass applies both:
 ## Steps
 
 1. **Scope.** Note whether the target is text only or rendered UI (a page,
-   component, slide). UI also gets the Type checks.
+   component, slide). This skill covers the words in both. For rendered UI,
+   visual tells like type, layout, color and scaffolds belong to the
+   `impeccable` skill (`/impeccable polish` or `/impeccable critique`).
 2. **Scan.** Check every sentence, heading and label against every tell below
    and every language rule. List each hit with its location (cite language
    rules by number). Done when every rule has been checked against the whole
@@ -71,19 +73,13 @@ mode for any frontend or UI text.
   and positively. This overrides the copy skills' "No card required" allowance.
 
 ### Structure
-- **Eyebrows and kickers.** Small labels above a heading ("FEATURES", "Why
-  us", "01 / Process"). Remove; the heading says it.
+- **Eyebrows and kickers.** Small labels above a heading in docs or markdown
+  ("FEATURES", "Why us", "01 / Process"). Remove; the heading says it.
+  Impeccable bans them in rendered UI.
 - **Headings on thin content.** A heading over one or two sentences. Merge it
   into the surrounding text.
 - **Bold-titled bullets** where a sentence or two of prose reads better.
   (Rule 16 covers bold labels that restate their line.)
-
-### Type (rendered UI)
-- **Decorative italics in headings** ("Design that *feels* alive"). Set the
-  whole heading in roman.
-- **Mixed serif and sans.** Serif display, sans body, serif accents scattered
-  around. Use one family; a second one only with a single fixed role, used the
-  same way everywhere.
 
 For more sentence-level patterns with examples, see the `copywriting` skill's
 [`references/ai-tells.md`](../copywriting/references/ai-tells.md).
